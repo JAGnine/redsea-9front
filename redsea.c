@@ -3,6 +3,7 @@
 #include "redsea.h"
 
 enum {
+	UNIX_CDATE_DAYS = 719527,
 	BlockSize = 512,
 	EntrySize = 64,
 	BootBlock = 88,
@@ -317,4 +318,14 @@ RedSeaRead(RedSea *fs, CDir *entry, void *buf, long count, vlong offset)
 		return -1;
 	}
 	return n;
+}
+
+vlong
+CDate2Epoch(CDate datetime)
+{
+	vlong d, s;
+
+	d = (vlong)datetime.date - UNIX_CDATE_DAYS;
+	s = ((uvlong)datetime.time * 86400) >> 32;
+	return d * 86400 + s;
 }

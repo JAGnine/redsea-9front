@@ -45,4 +45,6 @@ int RedSeaPath(RedSea *fs, char *path, CDir *entry);
 /* Read stored bytes, including the original compressed bytes for .Z files. */
 long RedSeaRead(RedSea *fs, CDir *entry, void *buf, long count, vlong offset);
 
+vlong CDate2Epoch(CDate datetime);
+
 #endif

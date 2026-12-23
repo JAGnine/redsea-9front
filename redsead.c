@@ -43,6 +43,7 @@ populatedir(RedSea *redsea, vlong clus, File *parent)
 	File *file;
 	ulong mode;
 	int count, i, isdir, result;
+	vlong seconds;
 
 	if(RedSeaList(redsea, clus, &entries, &count) < 0)
 		return -1;
@@ -72,6 +73,8 @@ populatedir(RedSea *redsea, vlong clus, File *parent)
 			result = populatedir(redsea, entry->clus, file);
 		else
 			file->length = entry->size;
+			seconds = CDate2Epoch(entry->datetime);
+			file->mtime = (seconds >= 0 && seconds <= 0xFFFFFFFFLL) ? seconds : 0;
 		closefile(file);
 		if(result < 0)
 			goto fail;
